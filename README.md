@@ -53,6 +53,13 @@ Install NoSpeaker on macOS 12 or later with a Force Touch trackpad:
 brew install gridness/oosama/nospeaker
 ```
 
+Install Allpaper on an Apple Silicon Mac to use animated desktop and lock-screen wallpapers.
+
+```bash
+brew install gridness/oosama/allpaper
+allpaper start
+```
+
 ## Upgrade
 
 ```bash
