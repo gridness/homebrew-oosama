@@ -4,9 +4,10 @@ class HighlandsOnlineCli < Formula
   desc "Manage Highlands Online accounts, flags, items and game releases"
   homepage "https://github.com/gridness/highlands-online"
   url "https://github.com/gridness/highlands-online.git",
-      tag:      "hlo-v0.1.4",
-      revision: "f2521874a3da9e1e3df185a1163dbc938dd6bc4b"
-  version "0.1.4"
+      using:    :git,
+      tag:      "hlo-v0.1.6",
+      revision: "a3c1bbf0192b42eba646a06758d02dcf926ff9c6"
+  version "0.1.6"
 
   depends_on "node@24"
 
@@ -120,7 +121,10 @@ class HighlandsOnlineCli < Formula
     assert_includes commands, "flags condition"
     assert_includes commands, "users backpack add"
     assert_includes commands, "items list"
-    assert_includes commands, "items edit"
+    item_edit = help.fetch("commands").find { |command| command.fetch("path") == "items edit" }
+    refute_nil item_edit
+    refute item_edit["local"], "items edit must target the game server"
+    assert_includes item_edit.fetch("options"), "kind"
     assert_includes commands, "skill install"
     servers = JSON.parse(shell_output("#{bin}/hlo servers list --json")).fetch("servers")
     assert_equal "shared-dev", servers.first.fetch("name")
@@ -131,6 +135,7 @@ class HighlandsOnlineCli < Formula
     complete = "/bin/sh #{(libexec/"hlo-complete").to_s.shellescape}"
     assert_includes shell_output("#{complete} users backpack").lines.map(&:strip), "add"
     assert_includes shell_output("#{complete} --server shared-dev items list").lines.map(&:strip), "--rarity"
+    assert_includes shell_output("#{complete} items edit flameshatter").lines.map(&:strip), "--kind"
     assert_empty shell_output("#{complete} items list --rarity")
   end
 end
