@@ -1,9 +1,9 @@
 class CloudflareCli < Formula
   desc "Command-line interface for the Cloudflare API and Workers projects"
   homepage "https://developers.cloudflare.com/cf/"
-  url "https://registry.npmjs.org/cf/-/cf-1.0.0-rc.6.tgz"
-  version "1.0.0-rc.6"
-  sha256 "2077439f5b68a9eb348911c268eec6ce49ae529d114c98e3fabf1c684b4b4e50"
+  url "https://registry.npmjs.org/cf/-/cf-1.0.0-rc.7.tgz"
+  version "1.0.0-rc.7"
+  sha256 "c052b64b907bc9c9de7fb7a8601da66be0ced6d7013a506473b74a0bd5ef59f5"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on "node@24"
