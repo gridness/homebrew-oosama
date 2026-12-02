@@ -9,6 +9,8 @@ class HighlandsOnlineCli < Formula
       revision: "a3c1bbf0192b42eba646a06758d02dcf926ff9c6"
   version "0.1.6"
 
+  disable! date: "2026-12-02", because: "was retired when DTR releases moved to GitHub Actions"
+
   depends_on "node@24"
 
   def install
