@@ -1,16 +1,16 @@
 class Spacetime < Formula
   desc "Command-line interface for SpacetimeDB"
   homepage "https://spacetimedb.com"
-  version "2.16.3"
+  version "2.17.0"
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/clockworklabs/SpacetimeDB/releases/download/v2.16.3/spacetime-aarch64-apple-darwin.tar.gz"
-    sha256 "48b58d9939da1ff0a5467cdedb16db83a959046fcaff08e9cb32f697bc8a711c"
+    url "https://github.com/clockworklabs/SpacetimeDB/releases/download/v2.17.0/spacetime-aarch64-apple-darwin.tar.gz"
+    sha256 "1431441cc6a9cb34ab528ccbcb889260a0bab00759e57e5927a3235303eccd00"
   else
-    url "https://github.com/clockworklabs/SpacetimeDB/releases/download/v2.16.3/spacetime-x86_64-apple-darwin.tar.gz"
-    sha256 "221ded12a570f9768e62078a32c2b908b9d26949608311b820bcc18c4858b225"
+    url "https://github.com/clockworklabs/SpacetimeDB/releases/download/v2.17.0/spacetime-x86_64-apple-darwin.tar.gz"
+    sha256 "ed8e081730567b88f1a48c9ec6ce266f96dd2500e17a0b6883e9848990383627"
   end
 
   def caveats
