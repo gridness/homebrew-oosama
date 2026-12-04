@@ -3,8 +3,8 @@
 class Allpaper < Formula
   desc "Animated GIF and video wallpaper for macOS"
   homepage "https://github.com/gridness/allpaper"
-  url "https://github.com/gridness/allpaper/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "ad42cf7ff4e2e4c7853881f9cdac62d2843e1ac85e2b17a0b2dd31b71b3f3ad5"
+  url "https://github.com/gridness/allpaper/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "429fe1f6b0f866448dcdda89ff37ef8affc767cf3625d8c6a03a80c85b0cfc4a"
   license "MPL-2.0"
 
   depends_on arch: :arm64
