@@ -6,6 +6,8 @@ class TianraGm < Formula
   depends_on macos: :sequoia
   depends_on arch: :arm64
 
+  disable! date: "2026-12-11", because: :unmaintained
+
   url "https://github.com/gridness/tianra-builds/releases/download/tianra-gm-v0.1.0-build.4/tianra-gm-0.1.0-build-4-macos-aarch64.tar.gz"
   sha256 "8f4135b9c5b18daf176e9ed63aaf608f2fa7ff9e5af936aa911011901e174e40"
 
