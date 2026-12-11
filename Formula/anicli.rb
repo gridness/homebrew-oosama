@@ -16,9 +16,10 @@ class Anicli < Formula
   homepage "https://github.com/Gridness/anicli"
   license "AGPL-3.0-or-later"
   version "0.3.0"
-  depends_on :macos
 
-  deprecate! date: "2026-07-09", because: :unmaintained
+  disable! date: "2026-12-11", because: :unmaintained
+
+  depends_on :macos
 
   on_macos do
     depends_on IinaRequirement

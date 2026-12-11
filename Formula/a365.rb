@@ -23,7 +23,7 @@ class A365 < Formula
   version "3.0.1"
   license "Apache-2.0"
 
-  deprecate! date: "2026-11-06", because: :unmaintained
+  disable! date: "2026-12-11", because: :unmaintained
 
   depends_on "ffmpeg-full" => :optional
   on_macos do

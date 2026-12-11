@@ -3,8 +3,10 @@ class A365dt < Formula
   homepage "https://github.com/Gridness/a365dt"
   version "2.4.0"
   license "Apache-2.0"
+
+  disable! date: "2026-12-11", because: :unmaintained
+
   depends_on "ffmpeg-full" => :optional
-  deprecate! date: "2026-07-09", because: "has migrated to a365. Please reinstall using brew install gridness/oosama/a365"
   on_macos do
     depends_on arch: :arm64
     on_arm do
