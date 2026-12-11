@@ -48,12 +48,6 @@ brew install gridness/oosama/allpaper
 allpaper start
 ```
 
-Install ZZZapper (`ZZZapper.app` menu-bar watcher and `zzzapper-watch` CLI) on Apple Silicon macOS:
-
-```bash
-brew install --cask gridness/oosama/zzzapper
-```
-
 ## Upgrade
 
 ```bash
