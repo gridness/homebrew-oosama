@@ -4,6 +4,8 @@ class Rea < Formula
   version "6.7.0"
   license "MIT"
 
+  disable! date: "2026-12-11", because: "was retired from this tap; install upstream with `npx rea-agents setup`"
+
   on_macos do
     depends_on macos: :sonoma
 
