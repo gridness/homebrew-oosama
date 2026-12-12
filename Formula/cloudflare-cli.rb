@@ -6,6 +6,8 @@ class CloudflareCli < Formula
   sha256 "c182ed45982e23f50ee88f0c75602b8a40d775a6b847f2b7c4f05fe78dc1e081"
   license any_of: ["MIT", "Apache-2.0"]
 
+  disable! date: "2026-12-12", because: "was retired from this tap"
+
   depends_on "node@24"
 
   conflicts_with "cf", because: "both install a `cf` executable"
