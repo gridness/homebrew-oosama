@@ -1,28 +1,28 @@
 class Impeccable < Formula
   desc "Command-line engine for the Impeccable design skill"
   homepage "https://impeccable.style/"
-  version "0.1.48"
+  version "0.1.50"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.48/impeccable-darwin-arm64", using: :nounzip
-      sha256 "77e6269b93c3698205b6ea11c9055bbe675cb3a1a1f124beed3843b54372e334"
+      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.50/impeccable-darwin-arm64", using: :nounzip
+      sha256 "ff2f19ef479ea326f5f1069c36b43ec78fed6ac4bdebfc864c177526ebb5fe65"
     end
     on_intel do
-      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.48/impeccable-darwin-x64", using: :nounzip
-      sha256 "d25f5f7209c234c158734da4d2164e7e68466e1d5df67dfc01caa086c4f78320"
+      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.50/impeccable-darwin-x64", using: :nounzip
+      sha256 "9e8f3a8dc9608a98442f76e0681563785d9d78e08e3bc8daffe0fc754d705ad1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.48/impeccable-linux-arm64", using: :nounzip
-      sha256 "f3bc2a9ab5acfd4bced3d10c1ac7fc647f013a775759ba0e544a4655acbadc21"
+      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.50/impeccable-linux-arm64", using: :nounzip
+      sha256 "f61baa3b376131e74e54087b76de8e301eccafc251709530a8e944da6d2d756e"
     end
     on_intel do
-      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.48/impeccable-linux-x64", using: :nounzip
-      sha256 "16aca9175a6c0e86f65797ebd5b8796c42c83b951bb42d5a5a70651cba339782"
+      url "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.50/impeccable-linux-x64", using: :nounzip
+      sha256 "1c77be447aaf648e6faf693fe2a58fb75c0d504015fa51059fa67180815bfa35"
     end
   end
 
