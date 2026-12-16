@@ -34,10 +34,11 @@ Install NoSpeaker on macOS 12 or later with a Force Touch trackpad:
 brew install gridness/oosama/nospeaker
 ```
 
-Install Allpaper on an Apple Silicon Mac to use animated desktop and lock-screen wallpapers.
+Install Allpaper (menu bar app + `allpaper` CLI) on an Apple Silicon Mac to use animated desktop and lock-screen wallpapers:
 
 ```bash
-brew install gridness/oosama/allpaper
+brew install --cask gridness/oosama/allpaper
+xattr -dr com.apple.quarantine /Applications/Allpaper.app
 allpaper start
 ```
 
@@ -69,6 +70,9 @@ macOS and Linux binaries for ARM64 and x86-64 before pushing formula updates to
 
 NoSpeaker checks GitHub for stable releases every six hours, verifies the
 macOS archive, and pushes formula updates directly to `main`.
+
+Allpaper checks GitHub for stable releases every six hours, verifies the
+macOS DMG checksum, and pushes cask updates directly to `main`.
 
 Touchy checks GitHub for stable releases every six hours, verifies the
 macOS DMG checksum, and pushes cask updates directly to `main`.
