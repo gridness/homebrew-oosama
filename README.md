@@ -41,6 +41,12 @@ brew install gridness/oosama/allpaper
 allpaper start
 ```
 
+Install Touchy (menu bar app + `touchy` CLI) on an Apple Silicon Mac with a built-in trackpad:
+
+```bash
+brew install --cask --no-quarantine gridness/oosama/touchy
+```
+
 ## Upgrade
 
 ```bash
@@ -62,5 +68,8 @@ macOS and Linux binaries for ARM64 and x86-64 before pushing formula updates to
 
 NoSpeaker checks GitHub for stable releases every six hours, verifies the
 macOS archive, and pushes formula updates directly to `main`.
+
+Touchy checks GitHub for stable releases every six hours, verifies the
+macOS DMG checksum, and pushes cask updates directly to `main`.
 
 The workflows also support manual runs from the GitHub Actions tab.
