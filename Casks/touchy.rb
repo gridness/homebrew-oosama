@@ -1,6 +1,6 @@
 cask "touchy" do
-  version "0.2.2"
-  sha256 "d51702227333a60d26aafd6999f04e1e6dc5c63e0eabd413558445872962cfd6"
+  version "1.0.0"
+  sha256 "dfa632782d9acc78dd8cf60ff6b1643d740b2241f02e77ea69539581f01e9bf3"
 
   url "https://github.com/gridness/touchy/releases/download/v#{version}/Touchy_#{version}_arm64.dmg"
   name "Touchy"
@@ -12,6 +12,11 @@ cask "touchy" do
 
   app "Touchy.app"
   binary "#{appdir}/Touchy.app/Contents/MacOS/touchy-cli", target: "touchy"
+  bash_completion "#{appdir}/Touchy.app/Contents/Resources/completions/touchy.bash", target: "touchy"
+  zsh_completion "#{appdir}/Touchy.app/Contents/Resources/completions/_touchy"
+  fish_completion "#{appdir}/Touchy.app/Contents/Resources/completions/touchy.fish"
+
+  uninstall quit: "dev.gridness.touchy"
 
   zap trash: [
     "~/.config/touchy",
