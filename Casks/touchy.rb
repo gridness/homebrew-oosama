@@ -1,6 +1,6 @@
 cask "touchy" do
-  version "0.2.0"
-  sha256 "2b7555728832b1b18a0d4dd74ab7304667516a5a90e0ce6044ad8b23ecc4def1"
+  version "0.2.1"
+  sha256 "213241753b768f5d0f968fec1de0d3c64fd4b51e16c3f4e15b5958d61855d4d0"
 
   url "https://github.com/gridness/touchy/releases/download/v#{version}/Touchy_#{version}_arm64.dmg"
   name "Touchy"
