@@ -7,7 +7,7 @@ cask "touchy" do
   desc "Menu bar app turning built-in MacBook trackpad edges into continuous sliders"
   homepage "https://github.com/gridness/touchy"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on arch: :arm64
 
   app "Touchy.app"
@@ -19,7 +19,7 @@ cask "touchy" do
   ]
 
   caveats <<~EOS
-    Touchy is ad-hoc signed and not notarized. Install with --no-quarantine or run:
+    Touchy is ad-hoc signed and not notarized. Clear quarantine before first launch:
       xattr -dr com.apple.quarantine /Applications/Touchy.app
 
     Grant Accessibility permission in System Settings > Privacy & Security > Accessibility

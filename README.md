@@ -44,7 +44,8 @@ allpaper start
 Install Touchy (menu bar app + `touchy` CLI) on an Apple Silicon Mac with a built-in trackpad:
 
 ```bash
-brew install --cask --no-quarantine gridness/oosama/touchy
+brew install --cask gridness/oosama/touchy
+xattr -dr com.apple.quarantine /Applications/Touchy.app
 ```
 
 ## Upgrade
