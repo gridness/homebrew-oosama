@@ -74,7 +74,7 @@ macOS archive, and pushes formula updates directly to `main`.
 Allpaper pushes cask updates directly to `main` from `gridness/allpaper`'s
 release workflow.
 
-Touchy checks GitHub for stable releases every six hours, verifies the
-macOS DMG checksum, and pushes cask updates directly to `main`.
+Touchy pushes cask updates directly to `main` from `gridness/touchy`'s
+release workflow.
 
 The workflows also support manual runs from the GitHub Actions tab.
