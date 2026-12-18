@@ -71,8 +71,8 @@ macOS and Linux binaries for ARM64 and x86-64 before pushing formula updates to
 NoSpeaker checks GitHub for stable releases every six hours, verifies the
 macOS archive, and pushes formula updates directly to `main`.
 
-Allpaper checks GitHub for stable releases every six hours, verifies the
-macOS DMG checksum, and pushes cask updates directly to `main`.
+Allpaper pushes cask updates directly to `main` from `gridness/allpaper`'s
+release workflow.
 
 Touchy checks GitHub for stable releases every six hours, verifies the
 macOS DMG checksum, and pushes cask updates directly to `main`.
