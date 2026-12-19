@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 cask "allpaper" do
-  version "1.2.1"
-  sha256 "72d903333d65cba1cf2fe6c1eb1c335cc6c2bef09fe93adea982d4f0b344f8d1"
+  version "1.3.0"
+  sha256 "fcf592d438d052c481a158e5a7b6b382ee487f37e8893958c106d0422976fb68"
 
   url "https://github.com/gridness/allpaper/releases/download/v#{version}/Allpaper_#{version}_arm64.dmg"
   name "Allpaper"
