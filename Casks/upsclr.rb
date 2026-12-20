@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MPL-2.0
 
 cask "upsclr" do
-  version "1.0.0"
-  sha256 "4686a935c95e11149fd66e260005cc702d6678c97aa5b790095f5f7ef2467de1"
+  version "1.1.0"
+  sha256 "0f11f8ed34e0b469d1d33d4388c5162c58d9e067cad054730ffe2f8fc7983a87"
 
   url "https://github.com/gridness/upsclr/releases/download/v#{version}/Upsclr_#{version}_arm64.dmg"
   name "Upsclr"
