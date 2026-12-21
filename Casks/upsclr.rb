@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: LicenseRef-KPLNC-1.0
 
 cask "upsclr" do
   version "1.1.0"
