@@ -1,0 +1,42 @@
+name: Manual bump
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Path inside tap repo (e.g. Casks/touchy.rb or Formula/cargo-cleaner.rb)"
+        type: string
+        required: true
+      version:
+        description: "Release version (with or without leading v)"
+        type: string
+        required: true
+      source_repo:
+        description: "Source GitHub repo (e.g. gridness/touchy)"
+        type: string
+        required: true
+      tag:
+        description: "Optional release tag override (defaults to v<version>)"
+        type: string
+        required: false
+        default: ""
+      sha256:
+        description: "Optional SHA-256 override for single-artifact files"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    uses: ./.github/workflows/bump.yml
+    with:
+      file: ${{ inputs.file }}
+      version: ${{ inputs.version }}
+      source_repo: ${{ inputs.source_repo }}
+      tag: ${{ inputs.tag }}
+      sha256: ${{ inputs.sha256 }}
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}

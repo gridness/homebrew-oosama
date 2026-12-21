@@ -57,6 +57,8 @@ brew upgrade <formula>
 
 ## Automated updates
 
+### Third-party upstreams (scheduled)
+
 SpacetimeDB checks for new releases every six hours and pushes formula updates
 directly to `main`.
 
@@ -71,10 +73,25 @@ macOS and Linux binaries for ARM64 and x86-64 before pushing formula updates to
 NoSpeaker checks GitHub for stable releases every six hours, verifies the
 macOS archive, and pushes formula updates directly to `main`.
 
-Allpaper pushes cask updates directly to `main` from `gridness/allpaper`'s
-release workflow.
+### Reusable release bumper (first-party apps)
 
-Touchy pushes cask updates directly to `main` from `gridness/touchy`'s
-release workflow.
+`allpaper`, `touchy`, `upsclr`, and `cargo-cleaner` bump this tap through the
+reusable workflow `.github/workflows/bump.yml`:
 
-The workflows also support manual runs from the GitHub Actions tab.
+```yaml
+update-homebrew:
+  needs: build-and-publish
+  if: always() && needs.build-and-publish.result == 'success'
+  uses: gridness/homebrew-oosama/.github/workflows/bump.yml@main
+  with:
+    file: Casks/<name>.rb # or Formula/<name>.rb
+    version: ${{ needs.build-and-publish.outputs.version }}
+    # sha256 is optional; omit for multi-arch files or to read digests from GitHub Releases
+  secrets:
+    token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    # or ssh_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+```
+
+The workflow skips forks, prereleases, and downgrades, checks syntax with
+`ruby -c`, and retries push with `git pull --rebase`. You can also run a manual
+bump from the Actions tab via `Manual bump`.
