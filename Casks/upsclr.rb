@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-KPLNC-1.0
 
 cask "upsclr" do
-  version "1.1.0"
-  sha256 "0f11f8ed34e0b469d1d33d4388c5162c58d9e067cad054730ffe2f8fc7983a87"
+  version "1.2.0"
+  sha256 "a29736d637bb1b5fde3bd04901285f1b9829729e7123be9bc31ec1d758e5875d"
 
   url "https://github.com/gridness/upsclr/releases/download/v#{version}/Upsclr_#{version}_arm64.dmg"
   name "Upsclr"
