@@ -89,7 +89,6 @@ update-homebrew:
     # sha256 is optional; omit for multi-arch files or to read digests from GitHub Releases
   secrets:
     token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-    # or ssh_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 ```
 
 The workflow skips forks, prereleases, and downgrades, checks syntax with

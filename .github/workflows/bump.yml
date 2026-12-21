@@ -54,10 +54,7 @@ on:
     secrets:
       token:
         description: "Fine-grained PAT with Contents: write on the tap repo"
-        required: false
-      ssh_key:
-        description: "Deploy SSH private key with write access on the tap repo"
-        required: false
+        required: true
 
 permissions:
   contents: read
@@ -71,39 +68,23 @@ jobs:
       group: homebrew-bump-${{ inputs.file }}
       cancel-in-progress: false
     steps:
-      - name: Check tap credentials
-        id: creds
+      - name: Check tap token
         env:
           TAP_TOKEN: ${{ secrets.token }}
-          TAP_SSH_KEY: ${{ secrets.ssh_key }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -n "$TAP_SSH_KEY" ]]; then
-            echo "auth=ssh" >> "$GITHUB_OUTPUT"
-          elif [[ -n "$TAP_TOKEN" ]]; then
-            echo "auth=token" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::Pass either secrets.token or secrets.ssh_key with write access to ${{ inputs.tap_repository }}."
+          if [[ -z "$TAP_TOKEN" ]]; then
+            echo "::error::Missing secrets.token (needs Contents: write on ${{ inputs.tap_repository }})."
             exit 1
           fi
 
-      - name: Check out tap (token)
-        if: steps.creds.outputs.auth == 'token'
+      - name: Check out tap
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: ${{ inputs.tap_repository }}
           ref: ${{ inputs.tap_ref }}
           token: ${{ secrets.token }}
-          fetch-depth: 20
-
-      - name: Check out tap (SSH deploy key)
-        if: steps.creds.outputs.auth == 'ssh'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          repository: ${{ inputs.tap_repository }}
-          ref: ${{ inputs.tap_ref }}
-          ssh-key: ${{ secrets.ssh_key }}
           fetch-depth: 20
 
       - name: Update formula or cask
