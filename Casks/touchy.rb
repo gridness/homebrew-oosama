@@ -7,6 +7,12 @@ cask "touchy" do
   desc "Menu bar app turning built-in MacBook trackpad edges into continuous sliders"
   homepage "https://github.com/gridness/touchy"
 
+  livecheck do
+    url "https://github.com/gridness/touchy/releases/latest/download/appcast.xml"
+    strategy :sparkle, &:short_version
+  end
+
+  auto_updates true
   depends_on macos: :tahoe
   depends_on arch: :arm64
 

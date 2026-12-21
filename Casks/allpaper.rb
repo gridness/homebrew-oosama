@@ -11,6 +11,12 @@ cask "allpaper" do
   desc "Animated GIF and video wallpaper"
   homepage "https://github.com/gridness/allpaper"
 
+  livecheck do
+    url "https://github.com/gridness/allpaper/releases/latest/download/appcast.xml"
+    strategy :sparkle, &:short_version
+  end
+
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
 
