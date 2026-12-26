@@ -9,6 +9,12 @@ brew tap Gridness/oosama
 brew install <formula>
 ```
 
+Install DeskDive on macOS or Linux with:
+
+```bash
+brew install gridness/oosama/deskdive
+```
+
 Install the itch.io Butler CLI on macOS or Linux with:
 
 ```bash
@@ -58,6 +64,10 @@ brew upgrade <formula>
 ## Automated updates
 
 ### Third-party upstreams (scheduled)
+
+DeskDive checks GitHub for stable releases every six hours, verifies the macOS
+and Linux release archives against GitHub digests and `SHA256SUMS`, inspects
+their executables, and pushes formula updates directly to `main`.
 
 SpacetimeDB checks for new releases every six hours and pushes formula updates
 directly to `main`.
