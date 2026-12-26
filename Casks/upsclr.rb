@@ -18,7 +18,7 @@ cask "upsclr" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Upsclr.app"
   binary "#{appdir}/Upsclr.app/Contents/MacOS/upsclr"
